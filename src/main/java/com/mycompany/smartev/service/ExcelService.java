@@ -69,7 +69,7 @@ public class ExcelService {
         try (FileInputStream fis = new FileInputStream(inputFile);
              Workbook wb = new XSSFWorkbook(fis)) {
             Sheet sheet = wb.getSheetAt(0);
-            DataFormatter fmt = new DataFormatter();
+            DataFormatter fmt = new DataFormatter(java.util.Locale.US);
 
             // Mulai baris 1 (baris 0 adalah header)
             for (int i = 1; i <= sheet.getLastRowNum(); i++) {
